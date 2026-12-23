@@ -125,8 +125,6 @@ allow init self:global_capability_class_set { sys_rawio mknod };
 
 # Mounting filesystems from block devices.
 allow init dev_type:blk_file r_file_perms;
-allowxperm init dev_type:blk_file ioctl BLKROSET;
-
 # Mounting filesystems.
 # Only allow relabelto for types used in context= mount options,
 # which should all be assigned the contextmount_type attribute.
@@ -383,14 +381,6 @@ allow init {
 # allow init to create loop devices with /dev/loop-control
 allow init loop_control_device:chr_file rw_file_perms;
 allow init loop_device:blk_file rw_file_perms;
-allowxperm init loop_device:blk_file ioctl {
-  LOOP_SET_FD
-  LOOP_CLR_FD
-  LOOP_CTL_GET_FREE
-  LOOP_SET_BLOCK_SIZE
-  LOOP_SET_DIRECT_IO
-};
-
 # Allow init to write to vibrator/trigger
 allow init sysfs_vibrator:file w_file_perms;
 
@@ -484,7 +474,6 @@ allow init self:global_capability_class_set audit_write;
 # Run "ifup lo" to bring up the localhost interface
 allow init self:udp_socket { create ioctl };
 # in addition to unpriv ioctls granted to all domains, init also needs:
-allowxperm init self:udp_socket ioctl SIOCSIFFLAGS;
 allow init self:global_capability_class_set net_raw;
 
 # Set scheduling info for psi monitor thread.
@@ -528,11 +517,6 @@ allow init init:key { write search setattr };
 allow init unencrypted_data_file:dir create_dir_perms;
 
 # Set encryption policy on dirs in /data
-allowxperm init data_file_type:dir ioctl {
-  FS_IOC_GET_ENCRYPTION_POLICY
-  FS_IOC_SET_ENCRYPTION_POLICY
-};
-
 # Allow init to write to /proc/sys/vm/overcommit_memory
 allow init proc_overcommit_memory:file { write };
 

@@ -4,8 +4,6 @@ type netd_exec, system_file_type, exec_type, file_type;
 
 net_domain(netd)
 # in addition to ioctls whitelisted for all domains, grant netd priv_sock_ioctls.
-allowxperm netd self:udp_socket ioctl priv_sock_ioctls;
-
 r_dir_file(netd, cgroup)
 
 allow netd system_server:fd use;
@@ -21,7 +19,6 @@ dontaudit netd self:global_capability_class_set fsetid;
 
 # Allow netd to open /dev/tun, set it up and pass it to clatd
 allow netd tun_device:chr_file rw_file_perms;
-allowxperm netd tun_device:chr_file ioctl { TUNGETIFF TUNSETIFF };
 allow netd self:tun_socket create;
 
 allow netd self:netlink_kobject_uevent_socket create_socket_perms_no_ioctl;

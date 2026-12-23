@@ -21,7 +21,6 @@ allow wpantund {priv_app shell}:binder call;
 allow wpantund self:udp_socket create_socket_perms;
 
 # setting interface state up/down and changing MTU are privileged ioctls
-allowxperm wpantund self:udp_socket ioctl { SIOCSIFFLAGS SIOCSIFMTU };
 
 # Allow us to bring up a TUN network interface.
 allow wpantund tun_device:chr_file rw_file_perms;

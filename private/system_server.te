@@ -52,7 +52,6 @@ allow system_server zygote:unix_stream_socket { getopt getattr };
 net_domain(system_server)
 # in addition to ioctls whitelisted for all domains, also allow system_server
 # to use privileged ioctls commands. Needed to set up VPNs.
-allowxperm system_server self:udp_socket ioctl priv_sock_ioctls;
 bluetooth_domain(system_server)
 
 # Allow setup of tcp keepalive offload. This gives system_server the permission to
@@ -351,8 +350,6 @@ allow system_server audio_device:chr_file rw_file_perms;
 
 # tun device used for 3rd party vpn apps
 allow system_server tun_device:chr_file rw_file_perms;
-allowxperm system_server tun_device:chr_file ioctl { TUNGETIFF TUNSETIFF };
-
 # Manage data/ota_package
 allow system_server ota_package_file:dir rw_dir_perms;
 allow system_server ota_package_file:file create_file_perms;
@@ -765,8 +762,6 @@ allow system_server keystore:keystore_key {
 # protection partition. This block device does not get wiped in a factory reset.
 allow system_server block_device:dir search;
 allow system_server frp_block_device:blk_file rw_file_perms;
-allowxperm system_server frp_block_device:blk_file ioctl { BLKSECDISCARD BLKDISCARD };
-
 # Clean up old cgroups
 allow system_server cgroup:dir { remove_name rmdir };
 
@@ -824,10 +819,6 @@ allow system_server adbd:unix_stream_socket { getattr getopt ioctl read write sh
 allow system_server toolbox_exec:file rx_file_perms;
 
 # Allow system process to setup and measure fs-verity
-allowxperm system_server apk_data_file:file ioctl {
-  FS_IOC_ENABLE_VERITY FS_IOC_MEASURE_VERITY
-};
-
 # Postinstall
 #
 # For OTA dexopt, allow calls coming from postinstall.

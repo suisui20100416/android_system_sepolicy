@@ -23,6 +23,3 @@ allow art_apex_boot_integrity toolbox_exec:file rx_file_perms;
 # Fsverity in the same domain.
 allow art_apex_boot_integrity system_file:file execute_no_trans;
 # Fsverity work.
-allowxperm art_apex_boot_integrity dalvikcache_data_file:file ioctl {
-  FS_IOC_ENABLE_VERITY FS_IOC_MEASURE_VERITY
-};

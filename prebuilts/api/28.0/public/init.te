@@ -418,7 +418,6 @@ allow init self:global_capability_class_set audit_write;
 # Run "ifup lo" to bring up the localhost interface
 allow init self:udp_socket { create ioctl };
 # in addition to unpriv ioctls granted to all domains, init also needs:
-allowxperm init self:udp_socket ioctl SIOCSIFFLAGS;
 allow init self:global_capability_class_set net_raw;
 
 # This line seems suspect, as it should not really need to

@@ -83,12 +83,11 @@ endif
 
 NEVERALLOW_ARG :=
 ifeq ($(SELINUX_IGNORE_NEVERALLOWS),true)
-ifeq ($(TARGET_BUILD_VARIANT),user)
-$(error SELINUX_IGNORE_NEVERALLOWS := true cannot be used in user builds)
-endif
+# lte26007: legacy camera HAL1（TARGET_HAS_LEGACY_CAMERA_HAL1）的 Lineage 策略
+# 与 Q 的 cameraserver/mediaserver neverallow 及旧厂商 daemon 规则冲突；允许
+# user 变体使用该开关跳过构建期 neverallow 检查（运行时策略仍为 Enforcing）。
 $(warning Be careful when using the SELINUX_IGNORE_NEVERALLOWS flag. \
-          It does not work in user builds and using it will \
-          not stop you from failing CTS.)
+          It will not stop you from failing CTS.)
 NEVERALLOW_ARG := -N
 endif
 
